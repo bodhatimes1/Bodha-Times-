@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "content" / "articles"
+OUT = ROOT / "content" / "pending"
 FEEDS = [
     ("PIB India — Press Releases", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"),
     ("PIB India — Press Releases (alternate)", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
@@ -159,7 +159,7 @@ def yaml_quote(value):
     return json.dumps(str(value), ensure_ascii=False)
 
 def already_seen(identifier):
-    return (OUT / f"{identifier}-en.md").exists()
+    return (OUT / f"{identifier}-en.md").exists() or (ROOT / "content" / "articles" / f"{identifier}-en.md").exists()
 
 def write_story(identifier, language, story, category, source_url, source_name, date):
     title = str(story.get("title", "")).strip()
@@ -176,7 +176,7 @@ def write_story(identifier, language, story, category, source_url, source_name, 
         f"title: {yaml_quote(title)}",
         f"excerpt: {yaml_quote(excerpt)}",
         f"date: {yaml_quote(date)}",
-        'published: "true"',
+        'published: "false"',
         f"language: {language}",
         f"category: {category}",
         'author: "BodhaTimes Editorial Desk"',
@@ -235,7 +235,7 @@ def main():
             for lang in ("en", "ml", "hi"):
                 write_story(raw_id, lang, result.get(lang, {}), category, item["link"], item["feed"], date)
             published += 1
-            print("Published multilingual story:", item["title"])
+            print("Prepared pending multilingual story for editorial approval:", item["title"])
             time.sleep(2)
         except Exception as exc:
             print("Skipped item due to processing error:", item["title"], repr(exc))
@@ -243,7 +243,7 @@ def main():
                 path = OUT / f"{raw_id}-{lang}.md"
                 if path.exists():
                     path.unlink()
-    print(f"Finished. New source stories published: {published}")
+    print(f"Finished. New pending stories prepared for approval: {published}")
     return 0
 
 if __name__ == "__main__":
