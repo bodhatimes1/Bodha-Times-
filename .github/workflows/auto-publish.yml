@@ -24,18 +24,18 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Prepare multilingual news drafts for editorial approval
+      - name: Generate multilingual summaries from approved official feeds
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/auto_publish.py
-      - name: Commit pending editorial drafts
+      - name: Commit new stories
         run: |
-          if [[ -n "$(git status --porcelain content/pending)" ]]; then
+          if [[ -n "$(git status --porcelain content/articles)" ]]; then
             git config user.name "BodhaTimes Automation"
             git config user.email "actions@users.noreply.github.com"
-            git add content/pending
-            git commit -m "Prepare pending multilingual news drafts"
+            git add content/articles
+            git commit -m "Publish automated multilingual news summaries"
             git push
           else
-            echo "No new eligible drafts."
+            echo "No new eligible stories."
           fi
