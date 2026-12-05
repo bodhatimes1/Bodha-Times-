@@ -14,8 +14,9 @@ async function showStory(){
  const file=new URLSearchParams(location.search).get("file");
  if(!file||file.includes("..")||file.includes("/")){root.textContent="Story not found.";return}
  try{
-  const url="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(file);
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let response;try{response=await fetch(url,{signal:controller.signal})}finally{clearTimeout(timer)}if(!response.ok)throw new Error("HTTP "+response.status);
+  const indexUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
+  const indexResponse=await fetch(indexUrl,{headers:{"Accept":"application/vnd.github+json"}});if(!indexResponse.ok)throw new Error("GitHub API HTTP "+indexResponse.status);const fileInfo=await indexResponse.json();if(!fileInfo.download_url)throw new Error("Article file URL missing");
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);let response;try{response=await fetch(fileInfo.download_url,{signal:controller.signal,cache:"no-store"})}finally{clearTimeout(timer)}if(!response.ok)throw new Error("Article HTTP "+response.status);
   const raw=await response.text();const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)throw new Error();
   const meta={};m[1].split(/\r?\n/).forEach(line=>{const x=line.match(/^([\w-]+):\s*(.*)$/);if(x)meta[x[1]]=clean(x[2])});
   if(meta.published!=="true")throw new Error();
