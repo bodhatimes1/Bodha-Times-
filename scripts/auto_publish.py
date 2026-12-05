@@ -170,8 +170,8 @@ def write_story(identifier, language, story, category, source_url, source_name, 
 
 def main():
     if not API_KEY:
-        print("GEMINI_API_KEY is not configured. Add it as a GitHub Actions repository secret.")
-        return 2
+        print("Publishing is paused: GEMINI_API_KEY is not configured. Add it as a GitHub Actions repository secret to activate it.")
+        return 0
     OUT.mkdir(parents=True, exist_ok=True)
     candidates = []
     for name, url in FEEDS:
