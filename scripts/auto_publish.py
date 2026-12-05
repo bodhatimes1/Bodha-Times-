@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BodhaTimes pilot publisher: official PIB RSS -> original summaries in 3 languages."""
+"""BodhaTimes pilot publisher: official RSS sources -> original summaries in 3 languages."""
 import datetime as dt
 import email.utils
 import hashlib
@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content" / "articles"
 FEEDS = [
     ("PIB India — Press Releases", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"),
-    # Official PIB English feed variant used as a fallback if the primary endpoint is unavailable.
-    ("PIB India — Press Releases (fallback)", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=48"),
+    # Alternate official PIB English endpoint; the primary endpoints may block cloud runners.
+    ("PIB India — Press Releases (alternate)", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+    ("RBI — Press Releases", "https://rbi.org.in/pressreleases_rss.xml"),
 ]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -101,17 +102,16 @@ def source_text(url):
     parser = TextExtractor()
     parser.feed(raw)
     text = re.sub(r"\n+", "\n", " ".join(parser.parts))
-    # Keep only a compact source extract; the model is instructed to summarise, not reproduce.
     return text[:14000]
 
-def call_gemini(source_title, source_description, source_body, source_url):
+def call_gemini(source_title, source_description, source_body, source_url, source_name):
     prompt = f"""
 You are the careful multilingual editorial assistant for BodhaTimes, an Indian pilot news and knowledge website.
-The material below is from an official Government of India Press Information Bureau press release.
+The material below is from an official Indian public institution source.
 Write an original, concise factual summary, not a rewrite or translation of the source wording.
 Use ONLY facts explicitly supported by the supplied material. Do not add background facts, predictions, opinions, quotes, names, dates or numbers.
 If the source is too thin, contradictory, promotional without verifiable specifics, or unclear, return {{"skip": true, "reason": "insufficient source detail"}}.
-Do not treat the source's claims as independently verified; attribute them to the relevant ministry/agency or PIB where appropriate.
+Do not treat the source's claims as independently verified; attribute them to the relevant institution where appropriate.
 Do not use inflammatory language or claim independent verification.
 Return JSON only with this exact structure:
 {{
@@ -122,6 +122,7 @@ Return JSON only with this exact structure:
  "hi": {{"title":"...", "excerpt":"...", "body":["...","...","..."]}}
 }}
 All three language versions must carry the same facts and caveats. Malayalam must be natural Malayalam; Hindi must be natural Hindi. Titles should be informative, not sensational. Excerpts max 35 words. Each body should have 3-5 short paragraphs, around 180-300 words total. No markdown links, no invented quotes. If this release is about a sensitive/high-risk issue, return skip=true.
+SOURCE INSTITUTION: {source_name}
 SOURCE TITLE: {source_title}
 RSS DESCRIPTION: {source_description}
 OFFICIAL SOURCE PAGE TEXT: {source_body}
@@ -184,6 +185,7 @@ def main():
     for name, url in FEEDS:
         try:
             candidates.extend(read_feed(name, url))
+            print(f"Feed loaded: {name}")
         except Exception as exc:
             print(f"Feed unavailable: {name}: {exc}")
     candidates.sort(key=lambda x: x.get("guid", ""))
@@ -203,7 +205,7 @@ def main():
             if len(body) < 500:
                 print("Skipped: source page too short:", item["title"])
                 continue
-            result = call_gemini(item["title"], item["description"], body, item["link"])
+            result = call_gemini(item["title"], item["description"], body, item["link"], item["feed"])
             if result.get("skip") is True:
                 print("AI safety skip:", item["title"], result.get("reason", ""))
                 continue
@@ -218,7 +220,6 @@ def main():
             time.sleep(2)
         except Exception as exc:
             print("Skipped item due to processing error:", item["title"], repr(exc))
-            # Remove partial language files so the next scheduled run can retry.
             for lang in ("en", "ml", "hi"):
                 path = OUT / f"{raw_id}-{lang}.md"
                 if path.exists():
