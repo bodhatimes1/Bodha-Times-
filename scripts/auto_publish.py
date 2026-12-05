@@ -18,13 +18,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content" / "articles"
 FEEDS = [
-    ("PIB India — Press Releases", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"),
+    ("PIB India — Press Releases", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"),
+    # Official PIB English feed variant used as a fallback if the primary endpoint is unavailable.
+    ("PIB India — Press Releases (fallback)", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3&reg=48"),
 ]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 MAX_ITEMS_PER_RUN = 3
 MAX_AGE_DAYS = 3
-USER_AGENT = "BodhaTimesPilotBot/1.0 (editorial contact: configure on website)"
+USER_AGENT = "Mozilla/5.0 (compatible; BodhaTimesPilot/1.0; +https://bodhatimes1.github.io/Bodha-Times-/)"
 # Pilot-stage exclusions: sensitive or fast-changing stories are not auto-published.
 RISK_TERMS = [
     "election", "polling", "vote", "political party", "communal", "religion",
@@ -56,7 +58,12 @@ class TextExtractor(HTMLParser):
                 self.parts.append(value)
 
 def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/rss+xml, application/xml, text/xml, */*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Cache-Control": "no-cache",
+    })
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return response.read()
 
