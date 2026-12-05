@@ -8,6 +8,8 @@ excerpt: "The three-day Technology Dialogue in Bengaluru brought together expert
 published: true
 ---
 
+![Technology Dialogue 2026 at IISc Bengaluru. Photo: Press Information Bureau (PIB).](https://static.pib.gov.in/WriteReadData/userfiles/file/2026/dec/image001_20261203114424_742334.gif)
+
 India’s third Technology Dialogue concluded on 2 December 2026 at the Indian Institute of Science (IISc), Bengaluru, after three days of discussions on emerging technologies and international cooperation.
 
 According to the Office of the Principal Scientific Adviser, the event brought together government officials, diplomats, researchers, industry leaders, investors and technology founders from India and other countries. More than 500 delegates took part, with international representation from over 30 countries.
