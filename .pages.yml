@@ -19,9 +19,9 @@ content:
         type: select
         options:
           values:
-            - English
-            - Malayalam
-            - Hindi
+            - en
+            - ml
+            - hi
       - name: category
         label: Category
         type: select
