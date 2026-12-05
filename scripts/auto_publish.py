@@ -19,16 +19,15 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "content" / "articles"
 FEEDS = [
     ("PIB India — Press Releases", "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1"),
-    # Alternate official PIB English endpoint; the primary endpoints may block cloud runners.
     ("PIB India — Press Releases (alternate)", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
     ("RBI — Press Releases", "https://rbi.org.in/pressreleases_rss.xml"),
+    ("SEBI — Press Releases and Regulatory Updates", "https://www.sebi.gov.in/sebirss.xml"),
 ]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 MAX_ITEMS_PER_RUN = 3
 MAX_AGE_DAYS = 3
 USER_AGENT = "Mozilla/5.0 (compatible; BodhaTimesPilot/1.0; +https://bodhatimes1.github.io/Bodha-Times-/)"
-# Pilot-stage exclusions: sensitive or fast-changing stories are not auto-published.
 RISK_TERMS = [
     "election", "polling", "vote", "political party", "communal", "religion",
     "caste", "riot", "terror", "attack", "war", "missile", "casualt", "death",
@@ -90,7 +89,7 @@ def read_feed(name, url):
         encoded = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
         raw_desc = (encoded.text or "") if encoded is not None and encoded.text else val("description")
         desc = html.unescape(re.sub(r"<[^>]+>", " ", raw_desc))
-        desc = re.sub(r"\\s+", " ", desc).strip()
+        desc = re.sub(r"\s+", " ", desc).strip()
         guid = val("guid") or link or title
         pubdate = parse_date(val("pubDate"))
         if not title or not link:
