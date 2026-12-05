@@ -22,6 +22,7 @@ FEEDS = [
     ("PIB India — Press Releases (alternate)", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
     ("RBI — Press Releases", "https://rbi.org.in/pressreleases_rss.xml"),
     ("SEBI — Press Releases and Regulatory Updates", "https://www.sebi.gov.in/sebirss.xml"),
+    ("Income Tax Department — Press Releases", "https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss"),
 ]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -96,7 +97,7 @@ def read_feed(name, url):
             continue
         if pubdate and (dt.datetime.now(dt.timezone.utc) - pubdate).days > MAX_AGE_DAYS:
             continue
-        items.append({"feed": name, "title": title, "link": link, "description": desc[:1800], "guid": guid})
+        items.append({"feed": name, "title": title, "link": link, "description": desc[:4000], "guid": guid, "published": pubdate.isoformat() if pubdate else ""})
     return items
 
 def source_text(url):
@@ -190,7 +191,8 @@ def main():
             print(f"Feed loaded: {name}")
         except Exception as exc:
             print(f"Feed unavailable: {name}: {exc}")
-    candidates.sort(key=lambda x: x.get("guid", ""))
+    # Prefer the newest items first; use GUID only as a stable tie-breaker.
+    candidates.sort(key=lambda x: (x.get("published", ""), x.get("guid", "")), reverse=True)
     published = 0
     for item in candidates:
         if published >= MAX_ITEMS_PER_RUN:
@@ -218,7 +220,8 @@ def main():
             category = result.get("category", "India")
             if category not in {"India", "World", "Kerala", "Technology", "Business", "Explainers"}:
                 category = "India"
-            date = dt.datetime.now(dt.timezone.utc).date().isoformat()
+            source_date = parse_date(item.get("published", ""))
+            date = (source_date or dt.datetime.now(dt.timezone.utc)).date().isoformat()
             for lang in ("en", "ml", "hi"):
                 write_story(raw_id, lang, result.get(lang, {}), category, item["link"], item["feed"], date)
             published += 1
