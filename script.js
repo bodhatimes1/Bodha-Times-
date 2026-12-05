@@ -32,7 +32,7 @@ async function loadArticles(){
  try{
   const loaded=await Promise.all(articleFiles.map(async file=>{
    try{
-    const url="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+file;
+    const url="content/articles/"+file;
     const response=await fetchWithTimeout(url,{cache:"no-store"},12000);
     if(!response.ok)throw new Error("HTTP "+response.status);
     return parseArticle(await response.text(),file);
