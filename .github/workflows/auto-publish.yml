@@ -1,0 +1,41 @@
+name: BodhaTimes automated publishing
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:00, 14:00 and 20:00 India time (UTC+5:30)
+    - cron: "30 2,8,14 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bodhatimes-auto-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate multilingual summaries from approved official feeds
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/auto_publish.py
+      - name: Commit new stories
+        run: |
+          if [[ -n "$(git status --porcelain content/articles)" ]]; then
+            git config user.name "BodhaTimes Automation"
+            git config user.email "actions@users.noreply.github.com"
+            git add content/articles
+            git commit -m "Publish automated multilingual news summaries"
+            git push
+          else
+            echo "No new eligible stories."
+          fi
