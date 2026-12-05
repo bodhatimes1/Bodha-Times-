@@ -14,10 +14,15 @@ async function showStory(){
  const file=new URLSearchParams(location.search).get("file");
  if(!file||file.includes("..")||file.includes("/")){root.textContent="Story not found.";return}
  try{
-  const indexUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
-  const indexResponse=await fetch(indexUrl,{headers:{"Accept":"application/vnd.github+json"}});if(!indexResponse.ok)throw new Error("GitHub API HTTP "+indexResponse.status);const fileInfo=await indexResponse.json();if(!fileInfo.download_url)throw new Error("Article file URL missing");
-  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);let response;try{response=await fetch(fileInfo.download_url,{signal:controller.signal,cache:"no-store"})}finally{clearTimeout(timer)}if(!response.ok)throw new Error("Article HTTP "+response.status);
-  const raw=await response.text();const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)throw new Error();
+  const rawUrl="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(file);
+  async function fetchText(url,timeoutMs=12000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(url,{signal:controller.signal,cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);return await res.text()}finally{clearTimeout(timer)}}
+  let raw;
+  try{raw=await fetchText(rawUrl)}catch(firstError){
+   const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
+   const apiText=await fetchText(apiUrl);const info=JSON.parse(apiText);
+   if(!info.content)throw firstError;
+   raw=decodeURIComponent(escape(atob(info.content.replace(/\\s/g,""))));
+  }const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)throw new Error();
   const meta={};m[1].split(/\r?\n/).forEach(line=>{const x=line.match(/^([\w-]+):\s*(.*)$/);if(x)meta[x[1]]=clean(x[2])});
   if(meta.published!=="true")throw new Error();
   document.documentElement.lang=meta.language==="ml"?"ml":meta.language==="hi"?"hi":"en";
