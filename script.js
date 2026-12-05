@@ -3,19 +3,25 @@ let activeCategory="all",articles=[];const language=document.getElementById("lan
 function categoryKey(value){return String(value||"").trim().toLowerCase()}
 function normalizeLanguage(value){const v=String(value||"en").toLowerCase();if(v==="malayalam"||v==="മലയാളം")return"ml";if(v==="hindi"||v==="हिन्दी"||v==="हिंदी")return"hi";return v==="ml"||v==="hi"?v:"en"}
 function parseArticle(markdown,file){const match=markdown.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!match)return null;const meta={};match[1].split(/\r?\n/).forEach(line=>{const m=line.match(/^([\w-]+):\s*(.*)$/);if(m)meta[m[1]]=m[2].replace(/^["']|["']$/g,"").trim()});if(meta.published!=="true")return null;return{...meta,language:normalizeLanguage(meta.language),body:match[2].trim(),file,title:meta.title||"Untitled"}}
+async function fetchWithTimeout(url,options={},timeoutMs=10000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{return await fetch(url,{...options,signal:controller.signal})}
+ finally{clearTimeout(timer)}
+}
 async function fetchArticleText(item){
  const rawUrl=item.download_url||("https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(item.name));
- try{const response=await fetch(rawUrl,{cache:"no-store"});if(response.ok)return await response.text()}catch(error){}
+ try{const response=await fetchWithTimeout(rawUrl,{cache:"no-store"},8000);if(response.ok)return await response.text()}catch(error){}
  const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(item.name)+"?ref=main";
- const response=await fetch(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+ const response=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},8000);
  if(!response.ok)throw new Error("Could not fetch "+item.name+" (HTTP "+response.status+")");
  const data=await response.json();if(!data.content)throw new Error("No content for "+item.name);
- return decodeURIComponent(escape(atob(data.content.replace(/\\s/g,""))));
+ return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 async function loadArticles(){
  const grid=document.getElementById("articles");
  try{
-  const response=await fetch("https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles?ref=main",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
+  const response=await fetchWithTimeout("https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles?ref=main",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
   if(!response.ok)throw new Error("Article index unavailable: HTTP "+response.status);
   const entries=await response.json();
   const markdownFiles=entries.filter(item=>item.type==="file"&&item.name.endsWith(".md")&&item.name!=="README.md");
