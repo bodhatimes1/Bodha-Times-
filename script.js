@@ -21,6 +21,9 @@ async function fetchArticleText(item){
 const articleFiles=[
  "exam-prep-karo-portal-en.md","exam-prep-karo-portal-hi.md","exam-prep-karo-portal-ml.md",
  "kuno-cheetah-cubs-en.md","kuno-cheetah-cubs-hi.md","kuno-cheetah-cubs-ml.md",
+ "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
+ "soil-health-entrepreneurs-initiative-en.md","soil-health-entrepreneurs-initiative-hi.md","soil-health-entrepreneurs-initiative-ml.md",
+ "railways-freight-november-2026-en.md","railways-freight-november-2026-hi.md","railways-freight-november-2026-ml.md",
  "ladakh-council-polls-turnout-en.md","ladakh-council-polls-turnout-hi.md","ladakh-council-polls-turnout-ml.md",
  "rbi-repo-rate-december-2026-en.md","rbi-repo-rate-december-2026-hi.md","rbi-repo-rate-december-2026-ml.md",
  "technology-dialogue-2026-en.md","technology-dialogue-2026-hi.md","technology-dialogue-2026-ml.md",
@@ -68,6 +71,9 @@ function articleImage(article){
   "semiconductor-chips-explained":"photo-1518770660439-4636190af475",
   "exam-prep-karo-portal":"photo-1503676260728-1c00da094a0b",
   "kuno-cheetah-cubs":"photo-1561731216-c3a4d99437d5",
+  "quantum-labs-46-india":"photo-1518770660439-4636190af475",
+  "soil-health-entrepreneurs-initiative":"photo-1500382017468-9049fed747ef",
+  "railways-freight-november-2026":"photo-1474487548417-781cb71495f3",
   "ladakh-council-polls-turnout":"photo-1500530855697-b586d89ba3ee"
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
