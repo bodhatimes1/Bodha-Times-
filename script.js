@@ -33,14 +33,21 @@ async function loadArticles(){
   const loaded=await Promise.all(articleFiles.map(async file=>{
    try{
     const url="content/articles/"+file;
-    let response=await fetchWithTimeout(url,{cache:"no-store"},10000);
-    if(response.ok)return parseArticle(await response.text(),file);
+    try{
+     const localResponse=await fetchWithTimeout(url,{cache:"no-store"},8000);
+     if(localResponse.ok)return parseArticle(await localResponse.text(),file);
+    }catch(error){}
+    const cdnUrl="https://cdn.jsdelivr.net/gh/bodhatimes1/Bodha-Times-@main/content/articles/"+encodeURIComponent(file);
+    try{
+     const cdnResponse=await fetchWithTimeout(cdnUrl,{cache:"no-store"},10000);
+     if(cdnResponse.ok)return parseArticle(await cdnResponse.text(),file);
+    }catch(error){}
     const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
-    response=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
-    if(!response.ok)throw new Error("HTTP "+response.status+" for "+file);
-    const data=await response.json();
+    const apiResponse=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
+    if(!apiResponse.ok)throw new Error("HTTP "+apiResponse.status+" for "+file);
+    const data=await apiResponse.json();
     if(!data.content)throw new Error("Missing content for "+file);
-    const markdown=decodeURIComponent(escape(atob(data.content.replace(/\\s/g,""))));
+    const markdown=decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
     return parseArticle(markdown,file);
    }catch(error){return null}
   }));
