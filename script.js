@@ -46,7 +46,7 @@ async function loadArticles(){
 }
 function applyLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[lang][key])el.textContent=copy[lang][key]});renderArticles()}
 function articleImage(article){
- const match=article.body.match(/!\\[[^\\]]*\\]\\((https:\\/\\/[^\\s)]+)(?:\\s+[^)]*)?\\)/i);
+ const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
   "exam-prep-karo-portal":"photo-1503676260728-1c00da094a0b",
