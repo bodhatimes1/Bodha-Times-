@@ -87,7 +87,10 @@ def read_feed(name, url):
             node = item.find(tag)
             return (node.text or "").strip() if node is not None else ""
         title, link = val("title"), val("link")
-        desc = html.unescape(re.sub(r"<[^>]+>", " ", val("description")))
+        encoded = item.find("{http://purl.org/rss/1.0/modules/content/}encoded")
+        raw_desc = (encoded.text or "") if encoded is not None and encoded.text else val("description")
+        desc = html.unescape(re.sub(r"<[^>]+>", " ", raw_desc))
+        desc = re.sub(r"\\s+", " ", desc).strip()
         guid = val("guid") or link or title
         pubdate = parse_date(val("pubDate"))
         if not title or not link:
@@ -201,9 +204,13 @@ def main():
             print("Skipped sensitive feed item:", item["title"])
             continue
         try:
-            body = source_text(item["link"])
-            if len(body) < 500:
-                print("Skipped: source page too short:", item["title"])
+            try:
+                body = source_text(item["link"])
+            except Exception as page_exc:
+                print("Source page unavailable; falling back to RSS summary:", item["title"], repr(page_exc))
+                body = item["description"]
+            if len(body.strip()) < 120:
+                print("Skipped: source page and RSS summary too short:", item["title"])
                 continue
             result = call_gemini(item["title"], item["description"], body, item["link"], item["feed"])
             if result.get("skip") is True:
