@@ -18,18 +18,31 @@ async function fetchArticleText(item){
  const data=await response.json();if(!data.content)throw new Error("No content for "+item.name);
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
+const articleFiles=[
+ "exam-prep-karo-portal-en.md","exam-prep-karo-portal-hi.md","exam-prep-karo-portal-ml.md",
+ "kuno-cheetah-cubs-en.md","kuno-cheetah-cubs-hi.md","kuno-cheetah-cubs-ml.md",
+ "ladakh-council-polls-turnout-en.md","ladakh-council-polls-turnout-hi.md","ladakh-council-polls-turnout-ml.md",
+ "rbi-repo-rate-december-2026-en.md","rbi-repo-rate-december-2026-hi.md","rbi-repo-rate-december-2026-ml.md",
+ "technology-dialogue-2026-en.md","technology-dialogue-2026-hi.md","technology-dialogue-2026-ml.md"
+];
 async function loadArticles(){
  const grid=document.getElementById("articles");
+ grid.innerHTML='<div class="empty-state"><div class="loader"></div><p>Connecting to BodhaTimes news…</p></div>';
+ const timeout=setTimeout(()=>{if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News is taking longer than expected. Please tap refresh.</p></div>'},18000);
  try{
-  const response=await fetchWithTimeout("https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles?ref=main",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
-  if(!response.ok)throw new Error("Article index unavailable: HTTP "+response.status);
-  const entries=await response.json();
-  const markdownFiles=entries.filter(item=>item.type==="file"&&item.name.endsWith(".md")&&item.name!=="README.md");
-  const loaded=await Promise.all(markdownFiles.map(async item=>{try{return parseArticle(await fetchArticleText(item),item.name)}catch(error){return null}}));
+  const loaded=await Promise.all(articleFiles.map(async file=>{
+   try{
+    const url="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+file;
+    const response=await fetchWithTimeout(url,{cache:"no-store"},12000);
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    return parseArticle(await response.text(),file);
+   }catch(error){return null}
+  }));
   articles=loaded.filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   renderArticles();
-  if(!articles.length)grid.innerHTML="<div class=\"empty-state\"><p>News files are available, but could not be read. Please reload shortly.</p></div>";
- }catch(error){grid.innerHTML="<div class=\"empty-state\"><p>Stories could not be loaded right now. Please try again later.</p></div>"}
+  if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News files could not be reached. Please try again shortly.</p></div>';
+ }catch(error){grid.innerHTML='<div class="empty-state"><p>Stories could not be loaded. Please refresh.</p></div>'}
+ finally{clearTimeout(timeout)}
 }
 function applyLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[lang][key])el.textContent=copy[lang][key]});renderArticles()}
 function articleImage(article){
