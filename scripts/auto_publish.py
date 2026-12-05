@@ -220,8 +220,8 @@ def main():
             category = result.get("category", "India")
             if category not in {"India", "World", "Kerala", "Technology", "Business", "Explainers"}:
                 category = "India"
-            source_date = parse_date(item.get("published", ""))
-            date = (source_date or dt.datetime.now(dt.timezone.utc)).date().isoformat()
+            source_date = item.get("published", "")
+            date = source_date[:10] if source_date else dt.datetime.now(dt.timezone.utc).date().isoformat()
             for lang in ("en", "ml", "hi"):
                 write_story(raw_id, lang, result.get(lang, {}), category, item["link"], item["feed"], date)
             published += 1
