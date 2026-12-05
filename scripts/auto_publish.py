@@ -23,6 +23,12 @@ FEEDS = [
     ("RBI — Press Releases", "https://rbi.org.in/pressreleases_rss.xml"),
     ("SEBI — Press Releases and Regulatory Updates", "https://www.sebi.gov.in/sebirss.xml"),
     ("Income Tax Department — Press Releases", "https://wm.incometaxindia.gov.in/press-release-rss-feed/-/asset_publisher/bxhj/rss"),
+    # Agency headline discovery via Google News RSS; not licensed agency wire feeds.
+    ("PTI — headline discovery via Google News", "https://news.google.com/rss/search?q=site%3Aptinews.com&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+    ("ANI — headline discovery via Google News", "https://news.google.com/rss/search?q=site%3Aaninews.in&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+    ("IANS — headline discovery via Google News", "https://news.google.com/rss/search?q=site%3Aians.in&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+    ("UNI — headline discovery via Google News", "https://news.google.com/rss/search?q=site%3Auniindia.com&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+    ("Hindusthan Samachar — headline discovery via Google News", "https://news.google.com/rss/search?q=site%3Ahindusthansamachar.in&hl=en-IN&gl=IN&ceid=IN%3Aen"),
 ]
 MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
@@ -100,12 +106,15 @@ def read_feed(name, url):
         items.append({"feed": name, "title": title, "link": link, "description": desc[:4000], "guid": guid, "published": pubdate.isoformat() if pubdate else ""})
     return items
 
-def source_text(url):
-    raw = fetch(url).decode("utf-8", errors="replace")
+def source_page(url):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,*/*"})
+    with urllib.request.urlopen(req, timeout=25) as response:
+        final_url = response.geturl()
+        raw = response.read().decode("utf-8", errors="replace")
     parser = TextExtractor()
     parser.feed(raw)
     text = re.sub(r"\n+", "\n", " ".join(parser.parts))
-    return text[:14000]
+    return final_url, text[:14000]
 
 def call_gemini(source_title, source_description, source_body, source_url, source_name):
     prompt = f"""
@@ -205,15 +214,16 @@ def main():
             print("Skipped sensitive feed item:", item["title"])
             continue
         try:
+            source_url = item["link"]
             try:
-                body = source_text(item["link"])
+                source_url, body = source_page(item["link"])
             except Exception as page_exc:
                 print("Source page unavailable; falling back to RSS summary:", item["title"], repr(page_exc))
                 body = item["description"]
             if len(body.strip()) < 120:
                 print("Skipped: source page and RSS summary too short:", item["title"])
                 continue
-            result = call_gemini(item["title"], item["description"], body, item["link"], item["feed"])
+            result = call_gemini(item["title"], item["description"], body, source_url, item["feed"])
             if result.get("skip") is True:
                 print("AI safety skip:", item["title"], result.get("reason", ""))
                 continue
