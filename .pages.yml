@@ -1,0 +1,59 @@
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: articles
+    label: News Articles
+    type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+      - name: language
+        label: Language
+        type: select
+        options:
+          values:
+            - English
+            - Malayalam
+            - Hindi
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - India
+            - World
+            - Kerala
+            - Technology
+            - Business
+            - Science
+            - Education
+            - Explainers
+            - Fact Check
+      - name: date
+        label: Publication Date
+        type: date
+      - name: author
+        label: Author
+        type: string
+      - name: excerpt
+        label: Summary
+        type: text
+      - name: cover
+        label: Cover Image
+        type: image
+      - name: source_url
+        label: Source URL
+        type: string
+      - name: published
+        label: Published
+        type: boolean
+      - name: body
+        label: Article Content
+        type: rich-text
