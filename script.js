@@ -19,6 +19,9 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
+ "soil-health-entrepreneurs-initiative-en.md","soil-health-entrepreneurs-initiative-hi.md","soil-health-entrepreneurs-initiative-ml.md",
+ "railways-freight-november-2026-en.md","railways-freight-november-2026-hi.md","railways-freight-november-2026-ml.md",
  "exam-prep-karo-portal-en.md","exam-prep-karo-portal-hi.md","exam-prep-karo-portal-ml.md",
  "kuno-cheetah-cubs-en.md","kuno-cheetah-cubs-hi.md","kuno-cheetah-cubs-ml.md",
  "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
@@ -56,7 +59,7 @@ async function loadArticles(){
     return parseArticle(markdown,file);
    }catch(error){return null}
   }));
-  articles=loaded.filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  articles=loaded.filter(Boolean).sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
   renderArticles();
   if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News files could not be reached. Please try again shortly.</p></div>';
  }catch(error){grid.innerHTML='<div class="empty-state"><p>Stories could not be loaded. Please refresh.</p></div>'}
