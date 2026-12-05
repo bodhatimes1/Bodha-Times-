@@ -23,7 +23,9 @@ const articleFiles=[
  "kuno-cheetah-cubs-en.md","kuno-cheetah-cubs-hi.md","kuno-cheetah-cubs-ml.md",
  "ladakh-council-polls-turnout-en.md","ladakh-council-polls-turnout-hi.md","ladakh-council-polls-turnout-ml.md",
  "rbi-repo-rate-december-2026-en.md","rbi-repo-rate-december-2026-hi.md","rbi-repo-rate-december-2026-ml.md",
- "technology-dialogue-2026-en.md","technology-dialogue-2026-hi.md","technology-dialogue-2026-ml.md"
+ "technology-dialogue-2026-en.md","technology-dialogue-2026-hi.md","technology-dialogue-2026-ml.md",
+ "upi-explained-en.md","upi-explained-hi.md","upi-explained-ml.md",
+ "semiconductor-chips-explained-en.md","semiconductor-chips-explained-hi.md","semiconductor-chips-explained-ml.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -62,6 +64,8 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "upi-explained":"photo-1556742049-0cfed4f6a45d",
+  "semiconductor-chips-explained":"photo-1518770660439-4636190af475",
   "exam-prep-karo-portal":"photo-1503676260728-1c00da094a0b",
   "kuno-cheetah-cubs":"photo-1561731216-c3a4d99437d5",
   "ladakh-council-polls-turnout":"photo-1500530855697-b586d89ba3ee"
