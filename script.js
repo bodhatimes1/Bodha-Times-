@@ -33,9 +33,15 @@ async function loadArticles(){
   const loaded=await Promise.all(articleFiles.map(async file=>{
    try{
     const url="content/articles/"+file;
-    const response=await fetchWithTimeout(url,{cache:"no-store"},12000);
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    return parseArticle(await response.text(),file);
+    let response=await fetchWithTimeout(url,{cache:"no-store"},10000);
+    if(response.ok)return parseArticle(await response.text(),file);
+    const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
+    response=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
+    if(!response.ok)throw new Error("HTTP "+response.status+" for "+file);
+    const data=await response.json();
+    if(!data.content)throw new Error("Missing content for "+file);
+    const markdown=decodeURIComponent(escape(atob(data.content.replace(/\\s/g,""))));
+    return parseArticle(markdown,file);
    }catch(error){return null}
   }));
   articles=loaded.filter(Boolean).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
