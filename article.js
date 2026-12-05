@@ -15,7 +15,7 @@ async function showStory(){
  if(!file||file.includes("..")||file.includes("/")){root.textContent="Story not found.";return}
  try{
   const url="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(file);
-  const response=await fetch(url);if(!response.ok)throw new Error();
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);let response;try{response=await fetch(url,{signal:controller.signal})}finally{clearTimeout(timer)}if(!response.ok)throw new Error("HTTP "+response.status);
   const raw=await response.text();const m=raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);if(!m)throw new Error();
   const meta={};m[1].split(/\r?\n/).forEach(line=>{const x=line.match(/^([\w-]+):\s*(.*)$/);if(x)meta[x[1]]=clean(x[2])});
   if(meta.published!=="true")throw new Error();
@@ -28,7 +28,7 @@ async function showStory(){
   const body=document.createElement("div");body.className="story-body";
   m[2].trim().split(/\n\s*\n/).forEach(block=>{
    const line=block.trim();if(!line)return;
-   const imageMatch=line.match(/^!\\[([^\\]]*)\\]\\((https:\\/\\/[^\\s)]+)\\)$/);
+   const imageMatch=line.match(/^!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)$/);
    if(imageMatch){const figure=document.createElement("figure");figure.className="story-figure";const img=document.createElement("img");img.src=imageMatch[2];img.alt=imageMatch[1]||"News image";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.width="100%";img.style.height="auto";img.style.borderRadius="10px";figure.append(img);if(imageMatch[1]){const caption=document.createElement("figcaption");caption.textContent=imageMatch[1];figure.append(caption)}body.append(figure);return;}
    const isHeading=line.startsWith("## ");
    const isBullet=/^[-*]\s+/m.test(line);
@@ -38,6 +38,6 @@ async function showStory(){
   });
   root.replaceChildren(category,title,summary,date,body);
   if(meta.source_url){const source=document.createElement("p");source.className="story-source";const a=document.createElement("a");a.href=meta.source_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Reference source: "+(meta.source_name||"Official source");source.append(a);root.append(source)}
- }catch(e){root.textContent="This story is unavailable or has not been published."}
+ }catch(e){root.textContent="വാർത്ത ഇപ്പോൾ ലോഡ് ചെയ്യാൻ കഴിയുന്നില്ല. ദയവായി പേജ് refresh ചെയ്ത് വീണ്ടും ശ്രമിക്കുക. (Story could not be loaded.)"}
 }
 showStory();
