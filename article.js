@@ -28,7 +28,8 @@ async function showStory(){
   const body=document.createElement("div");body.className="story-body";
   m[2].trim().split(/\n\s*\n/).forEach(block=>{
    const line=block.trim();if(!line)return;
-   const imageMatch=line.match(/^!\\[([^\\]]*)\\]\\((https:\\/\\/[^\\s)]+)\\)$/);\n   if(imageMatch){const figure=document.createElement("figure");figure.className="story-figure";const img=document.createElement("img");img.src=imageMatch[2];img.alt=imageMatch[1]||"News image";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.width="100%";img.style.height="auto";img.style.borderRadius="10px";figure.append(img);if(imageMatch[1]){const caption=document.createElement("figcaption");caption.textContent=imageMatch[1];figure.append(caption)}body.append(figure);return;}
+   const imageMatch=line.match(/^!\\[([^\\]]*)\\]\\((https:\\/\\/[^\\s)]+)\\)$/);
+   if(imageMatch){const figure=document.createElement("figure");figure.className="story-figure";const img=document.createElement("img");img.src=imageMatch[2];img.alt=imageMatch[1]||"News image";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.width="100%";img.style.height="auto";img.style.borderRadius="10px";figure.append(img);if(imageMatch[1]){const caption=document.createElement("figcaption");caption.textContent=imageMatch[1];figure.append(caption)}body.append(figure);return;}
    const isHeading=line.startsWith("## ");
    const isBullet=/^[-*]\s+/m.test(line);
    const el=document.createElement(isHeading?"h2":"p");
