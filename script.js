@@ -72,6 +72,8 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "education-loan-access-india-2026":"photo-1523050854058-8df90110c9f1",
+  "women-quota-bill-state-ratification-2026":"photo-1573164713714-d95e436ab8d6",
   "upi-explained":"photo-1556742049-0cfed4f6a45d",
   "semiconductor-chips-explained":"photo-1518770660439-4636190af475",
   "exam-prep-karo-portal":"photo-1503676260728-1c00da094a0b",
