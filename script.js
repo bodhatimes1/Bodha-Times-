@@ -19,6 +19,8 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "ro-ro-freight-trial-northeast-2026-en.md","ro-ro-freight-trial-northeast-2026-hi.md","ro-ro-freight-trial-northeast-2026-ml.md",
+ "imd-low-pressure-south-india-dec-2026-en.md","imd-low-pressure-south-india-dec-2026-hi.md","imd-low-pressure-south-india-dec-2026-ml.md",
  "education-loan-access-india-2026-en.md","education-loan-access-india-2026-hi.md","education-loan-access-india-2026-ml.md",
  "women-quota-bill-state-ratification-2026-en.md","women-quota-bill-state-ratification-2026-hi.md","women-quota-bill-state-ratification-2026-ml.md",
  "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
@@ -72,6 +74,8 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "ro-ro-freight-trial-northeast-2026":"photo-1474487548417-781cb71495f3",
+  "imd-low-pressure-south-india-dec-2026":"photo-1500530855697-b586d89ba3ee",
   "education-loan-access-india-2026":"photo-1523050854058-8df90110c9f1",
   "women-quota-bill-state-ratification-2026":"photo-1573164713714-d95e436ab8d6",
   "upi-explained":"photo-1556742049-0cfed4f6a45d",
