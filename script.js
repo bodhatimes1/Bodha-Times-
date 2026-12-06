@@ -19,6 +19,8 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "education-loan-access-india-2026-en.md","education-loan-access-india-2026-hi.md","education-loan-access-india-2026-ml.md",
+ "women-quota-bill-state-ratification-2026-en.md","women-quota-bill-state-ratification-2026-hi.md","women-quota-bill-state-ratification-2026-ml.md",
  "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
  "soil-health-entrepreneurs-initiative-en.md","soil-health-entrepreneurs-initiative-hi.md","soil-health-entrepreneurs-initiative-ml.md",
  "railways-freight-november-2026-en.md","railways-freight-november-2026-hi.md","railways-freight-november-2026-ml.md",
