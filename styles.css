@@ -63,3 +63,11 @@ body{background:#f1f3f6;color:#202733;font-family:"DM Sans","Noto Sans Malayalam
 .news-ticker .ticker-item{display:inline-flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;min-width:max-content!important;padding:0 22px!important;color:#fff!important;text-decoration:none!important;font-size:13px!important;line-height:1.4!important;white-space:nowrap!important;opacity:1!important}
 .news-ticker .ticker-dot{display:inline-block!important;width:6px!important;height:6px!important;min-width:6px!important;border-radius:50%!important;background:#ff625d!important;flex:0 0 6px!important}
 .news-ticker .ticker-text{display:inline-block!important;visibility:visible!important;opacity:1!important;color:#fff!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;white-space:nowrap!important;text-indent:0!important}
+
+/* High-contrast latest-news ticker */
+.news-ticker{background:#000!important;color:#fff!important;border-top:1px solid #333!important;border-bottom:1px solid #333!important}
+.news-ticker .ticker-label{background:#e53935!important;color:#fff!important}
+.news-ticker .ticker-window{background:#000!important}
+.news-ticker .ticker-track,.news-ticker .ticker-group{background:#000!important}
+.news-ticker .ticker-item,.news-ticker .ticker-text{color:#fff!important}
+.news-ticker .ticker-dot{background:#ff4d4d!important}
