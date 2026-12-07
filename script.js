@@ -19,6 +19,9 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "maharashtra-delimitation-resolution-dec-2026-en.md","maharashtra-delimitation-resolution-dec-2026-hi.md","maharashtra-delimitation-resolution-dec-2026-ml.md",
+ "milma-packet-quantity-dec-2026-en.md","milma-packet-quantity-dec-2026-hi.md","milma-packet-quantity-dec-2026-ml.md",
+ "israel-eisenkot-government-dec-2026-en.md","israel-eisenkot-government-dec-2026-hi.md","israel-eisenkot-government-dec-2026-ml.md",
  "ro-ro-freight-trial-northeast-2026-en.md","ro-ro-freight-trial-northeast-2026-hi.md","ro-ro-freight-trial-northeast-2026-ml.md",
  "imd-low-pressure-south-india-dec-2026-en.md","imd-low-pressure-south-india-dec-2026-hi.md","imd-low-pressure-south-india-dec-2026-ml.md",
  "education-loan-access-india-2026-en.md","education-loan-access-india-2026-hi.md","education-loan-access-india-2026-ml.md",
@@ -74,6 +77,9 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "maharashtra-delimitation-resolution-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "milma-packet-quantity-dec-2026":"photo-1563636619-e9143da7973b",
+  "israel-eisenkot-government-dec-2026":"photo-1529107386315-e1a2ed48a620",
   "ro-ro-freight-trial-northeast-2026":"photo-1474487548417-781cb71495f3",
   "imd-low-pressure-south-india-dec-2026":"photo-1500530855697-b586d89ba3ee",
   "education-loan-access-india-2026":"photo-1523050854058-8df90110c9f1",
