@@ -45,7 +45,7 @@ async function loadArticles(){
  grid.innerHTML='<div class="empty-state"><div class="loader"></div><p>Connecting to BodhaTimes news…</p></div>';
  const timeout=setTimeout(()=>{if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News is taking longer than expected. Please tap refresh.</p></div>'},18000);
  try{
-  const loaded=await Promise.all(articleFiles.map(async file=>{
+  const loaded=await Promise.all([...new Set(articleFiles)].map(async file=>{
    try{
     const url="content/articles/"+file;
     try{
@@ -66,7 +66,7 @@ async function loadArticles(){
     return parseArticle(markdown,file);
    }catch(error){return null}
   }));
-  articles=loaded.filter(Boolean).sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
+  const uniqueArticles=new Map();\n  loaded.filter(Boolean).forEach(article=>{const key=article.language+"|"+String(article.title||"").normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim();if(!uniqueArticles.has(key))uniqueArticles.set(key,article)});\n  articles=[...uniqueArticles.values()].sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
   renderArticles();
   if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News files could not be reached. Please try again shortly.</p></div>';
  }catch(error){grid.innerHTML='<div class="empty-state"><p>Stories could not be loaded. Please refresh.</p></div>'}
