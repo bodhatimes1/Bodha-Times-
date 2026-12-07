@@ -24,6 +24,7 @@ const articleFiles=[
  "israel-eisenkot-government-dec-2026-en.md","israel-eisenkot-government-dec-2026-hi.md","israel-eisenkot-government-dec-2026-ml.md",
  "ro-ro-freight-trial-northeast-2026-en.md","ro-ro-freight-trial-northeast-2026-hi.md","ro-ro-freight-trial-northeast-2026-ml.md",
  "imd-low-pressure-south-india-dec-2026-en.md","imd-low-pressure-south-india-dec-2026-hi.md","imd-low-pressure-south-india-dec-2026-ml.md",
+ "rbi-repo-rate-december-2026-en.md","rbi-repo-rate-december-2026-hi.md","rbi-repo-rate-december-2026-ml.md",
  "education-loan-access-india-2026-en.md","education-loan-access-india-2026-hi.md","education-loan-access-india-2026-ml.md",
  "women-quota-bill-state-ratification-2026-en.md","women-quota-bill-state-ratification-2026-hi.md","women-quota-bill-state-ratification-2026-ml.md",
  "quantum-labs-46-india-en.md","quantum-labs-46-india-hi.md","quantum-labs-46-india-ml.md",
@@ -69,6 +70,7 @@ async function loadArticles(){
   const uniqueArticles=new Map();
   loaded.filter(Boolean).forEach(article=>{const key=article.language+"|"+String(article.title||"").normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim();if(!uniqueArticles.has(key))uniqueArticles.set(key,article)});
   articles=[...uniqueArticles.values()].sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
+  renderTicker();
   renderArticles();
   if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News files could not be reached. Please try again shortly.</p></div>';
  }catch(error){grid.innerHTML='<div class="empty-state"><p>Stories could not be loaded. Please refresh.</p></div>'}
