@@ -11,9 +11,9 @@ async function fetchWithTimeout(url,options={},timeoutMs=10000){
 }
 async function fetchArticleText(item){
  const rawUrl=item.download_url||("https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(item.name));
- try{const response=await fetchWithTimeout(rawUrl,{cache:"no-store"},8000);if(response.ok)return await response.text()}catch(error){}
+ try{const response=await fetchWithTimeout(rawUrl,{cache:"default"},5000);if(response.ok)return await response.text()}catch(error){}
  const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(item.name)+"?ref=main";
- const response=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},8000);
+ const response=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"default"},8000);
  if(!response.ok)throw new Error("Could not fetch "+item.name+" (HTTP "+response.status+")");
  const data=await response.json();if(!data.content)throw new Error("No content for "+item.name);
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
@@ -49,16 +49,16 @@ async function loadArticles(){
    try{
     const url="content/articles/"+file;
     try{
-     const localResponse=await fetchWithTimeout(url,{cache:"no-store"},8000);
+     const localResponse=await fetchWithTimeout(url,{cache:"default"},8000);
      if(localResponse.ok)return parseArticle(await localResponse.text(),file);
     }catch(error){}
     const cdnUrl="https://cdn.jsdelivr.net/gh/bodhatimes1/Bodha-Times-@main/content/articles/"+encodeURIComponent(file);
     try{
-     const cdnResponse=await fetchWithTimeout(cdnUrl,{cache:"no-store"},10000);
+     const cdnResponse=await fetchWithTimeout(cdnUrl,{cache:"default"},6000);
      if(cdnResponse.ok)return parseArticle(await cdnResponse.text(),file);
     }catch(error){}
     const apiUrl="https://api.github.com/repos/bodhatimes1/Bodha-Times-/contents/content/articles/"+encodeURIComponent(file)+"?ref=main";
-    const apiResponse=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"},10000);
+    const apiResponse=await fetchWithTimeout(apiUrl,{headers:{"Accept":"application/vnd.github+json"},cache:"default"},10000);
     if(!apiResponse.ok)throw new Error("HTTP "+apiResponse.status+" for "+file);
     const data=await apiResponse.json();
     if(!data.content)throw new Error("Missing content for "+file);
