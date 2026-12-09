@@ -39,7 +39,10 @@ const articleFiles=[
  "rbi-repo-rate-december-2026-en.md","rbi-repo-rate-december-2026-hi.md","rbi-repo-rate-december-2026-ml.md",
  "technology-dialogue-2026-en.md","technology-dialogue-2026-hi.md","technology-dialogue-2026-ml.md",
  "upi-explained-en.md","upi-explained-hi.md","upi-explained-ml.md",
- "semiconductor-chips-explained-en.md","semiconductor-chips-explained-hi.md","semiconductor-chips-explained-ml.md"
+ "semiconductor-chips-explained-en.md","semiconductor-chips-explained-hi.md","semiconductor-chips-explained-ml.md",
+ "cyclone-kaani-imd-dec-2026-en.md","cyclone-kaani-imd-dec-2026-hi.md","cyclone-kaani-imd-dec-2026-ml.md",
+ "kerala-private-universities-bill-dec-2026-en.md","kerala-private-universities-bill-dec-2026-hi.md","kerala-private-universities-bill-dec-2026-ml.md",
+ "mizoram-delimitation-bill-ratification-dec-2026-en.md","mizoram-delimitation-bill-ratification-dec-2026-hi.md","mizoram-delimitation-bill-ratification-dec-2026-ml.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -95,7 +98,10 @@ function articleImage(article){
   "quantum-labs-46-india":"photo-1518770660439-4636190af475",
   "soil-health-entrepreneurs-initiative":"photo-1500382017468-9049fed747ef",
   "railways-freight-november-2026":"photo-1474487548417-781cb71495f3",
-  "ladakh-council-polls-turnout":"photo-1500530855697-b586d89ba3ee"
+  "ladakh-council-polls-turnout":"photo-1500530855697-b586d89ba3ee",
+  "cyclone-kaani-imd-dec-2026":"photo-1500530855697-b586d89ba3ee",
+  "kerala-private-universities-bill-dec-2026":"photo-1523050854058-8df90110c9f1",
+  "mizoram-delimitation-bill-ratification-dec-2026":"photo-1529107386315-e1a2ed48a620"
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
  const images={Technology:"photo-1518770660439-4636190af475",Kerala:"photo-1602216056096-3b40cc0c9944",India:"photo-1524492412937-b28074a5d7da",World:"photo-1521295121783-8a321d551ad2",Business:"photo-1460925895917-afdab827c52f",Explainers:"photo-1451187580459-43490279c0fa"};
