@@ -87,7 +87,16 @@ const articleFiles=[
  "upi-explained-ml.md",
  "women-quota-bill-state-ratification-2026-en.md",
  "women-quota-bill-state-ratification-2026-hi.md",
- "women-quota-bill-state-ratification-2026-ml.md"
+ "women-quota-bill-state-ratification-2026-ml.md",
+ "india-high-seas-treaty-ratification-dec-2026-en.md",
+ "india-high-seas-treaty-ratification-dec-2026-ml.md",
+ "india-high-seas-treaty-ratification-dec-2026-hi.md",
+ "sindarov-world-chess-champion-dec-2026-en.md",
+ "sindarov-world-chess-champion-dec-2026-ml.md",
+ "sindarov-world-chess-champion-dec-2026-hi.md",
+ "velliyamkallu-tourism-circuit-dec-2026-en.md",
+ "velliyamkallu-tourism-circuit-dec-2026-ml.md",
+ "velliyamkallu-tourism-circuit-dec-2026-hi.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -128,6 +137,9 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "india-high-seas-treaty-ratification-dec-2026":"photo-1500375592092-40eb2168fd21",
+  "sindarov-world-chess-champion-dec-2026":"photo-1529699211952-145e2c5d5b0f",
+  "velliyamkallu-tourism-circuit-dec-2026":"photo-1500370857504-5b0c7e5e7f4f",
   "maharashtra-delimitation-resolution-dec-2026":"photo-1529107386315-e1a2ed48a620",
   "milma-packet-quantity-dec-2026":"photo-1563636619-e9143da7973b",
   "israel-eisenkot-government-dec-2026":"photo-1529107386315-e1a2ed48a620",
