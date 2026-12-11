@@ -145,7 +145,7 @@ async function loadArticles(){
    loaded.push(...results);
   }
   const uniqueArticles=new Map();
-  loaded.filter(Boolean).forEach(article=>{const key=article.language+"|"+String(article.title||"").normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim();if(!uniqueArticles.has(key))uniqueArticles.set(key,article)});
+  loaded.filter(Boolean).forEach(article=>{const key=article.language+"|"+String(article.title||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();if(!uniqueArticles.has(key))uniqueArticles.set(key,article)});
   articles=[...uniqueArticles.values()].sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
   renderTicker();
   renderArticles();
