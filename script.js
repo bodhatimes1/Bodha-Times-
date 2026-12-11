@@ -28,6 +28,9 @@ const articleFiles=[
  "exam-prep-karo-portal-en.md",
  "exam-prep-karo-portal-hi.md",
  "exam-prep-karo-portal-ml.md",
+ "iffk-31-opens-dec-2026-en.md",
+ "iffk-31-opens-dec-2026-hi.md",
+ "iffk-31-opens-dec-2026-ml.md",
  "imd-low-pressure-south-india-dec-2026-en.md",
  "imd-low-pressure-south-india-dec-2026-hi.md",
  "imd-low-pressure-south-india-dec-2026-ml.md",
@@ -37,6 +40,9 @@ const articleFiles=[
  "kerala-private-universities-bill-dec-2026-en.md",
  "kerala-private-universities-bill-dec-2026-hi.md",
  "kerala-private-universities-bill-dec-2026-ml.md",
+ "khelo-india-youth-games-2026-en.md",
+ "khelo-india-youth-games-2026-hi.md",
+ "khelo-india-youth-games-2026-ml.md",
  "kuno-cheetah-cubs-en.md",
  "kuno-cheetah-cubs-hi.md",
  "kuno-cheetah-cubs-ml.md",
@@ -52,6 +58,9 @@ const articleFiles=[
  "mizoram-delimitation-bill-ratification-dec-2026-en.md",
  "mizoram-delimitation-bill-ratification-dec-2026-hi.md",
  "mizoram-delimitation-bill-ratification-dec-2026-ml.md",
+ "nasa-roman-first-images-dec-2026-en.md",
+ "nasa-roman-first-images-dec-2026-hi.md",
+ "nasa-roman-first-images-dec-2026-ml.md",
  "quantum-labs-46-india-en.md",
  "quantum-labs-46-india-hi.md",
  "quantum-labs-46-india-ml.md",
@@ -136,7 +145,10 @@ function articleImage(article){
   "ladakh-council-polls-turnout":"photo-1500530855697-b586d89ba3ee",
   "cyclone-kaani-imd-dec-2026":"photo-1500530855697-b586d89ba3ee",
   "kerala-private-universities-bill-dec-2026":"photo-1523050854058-8df90110c9f1",
-  "mizoram-delimitation-bill-ratification-dec-2026":"photo-1529107386315-e1a2ed48a620"
+  "mizoram-delimitation-bill-ratification-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "khelo-india-youth-games-2026":"photo-1517649763962-0c623066013b",
+  "iffk-31-opens-dec-2026":"photo-1489599849927-2ee91cede3ba",
+  "nasa-roman-first-images-dec-2026":"photo-1462331940025-496dfbfc7564"
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
  const images={Technology:"photo-1518770660439-4636190af475",Kerala:"photo-1602216056096-3b40cc0c9944",India:"photo-1524492412937-b28074a5d7da",World:"photo-1521295121783-8a321d551ad2",Business:"photo-1460925895917-afdab827c52f",Explainers:"photo-1451187580459-43490279c0fa"};
