@@ -118,7 +118,11 @@ async function loadArticles(){
  grid.innerHTML='<div class="empty-state"><div class="loader"></div><p>Connecting to BodhaTimes news…</p></div>';
  const timeout=setTimeout(()=>{if(!articles.length)grid.innerHTML='<div class="empty-state"><p>News is taking longer than expected. Please tap refresh.</p></div>'},18000);
  try{
-  const loaded=await Promise.all([...new Set(articleFiles)].map(async file=>{
+  const uniqueFiles=[...new Set(articleFiles)];
+  const loaded=[];
+  for(let start=0;start<uniqueFiles.length;start+=10){
+   const batch=uniqueFiles.slice(start,start+10);
+   const results=await Promise.all(batch.map(async file=>{
    try{
     const rawUrl="https://raw.githubusercontent.com/bodhatimes1/Bodha-Times-/main/content/articles/"+encodeURIComponent(file);
     try{
@@ -138,6 +142,8 @@ async function loadArticles(){
     return parseArticle(markdown,file);
    }catch(error){return null}
   }));
+   loaded.push(...results);
+  }
   const uniqueArticles=new Map();
   loaded.filter(Boolean).forEach(article=>{const key=article.language+"|"+String(article.title||"").normalize("NFKC").toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu," ").trim();if(!uniqueArticles.has(key))uniqueArticles.set(key,article)});
   articles=[...uniqueArticles.values()].sort((a,b)=>{const ta=a.published_at||a.date||"";const tb=b.published_at||b.date||"";const byTime=tb.localeCompare(ta);if(byTime)return byTime;return articleFiles.indexOf(a.file)-articleFiles.indexOf(b.file)});
