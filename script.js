@@ -96,7 +96,22 @@ const articleFiles=[
  "sindarov-world-chess-champion-dec-2026-hi.md",
  "velliyamkallu-tourism-circuit-dec-2026-en.md",
  "velliyamkallu-tourism-circuit-dec-2026-ml.md",
- "velliyamkallu-tourism-circuit-dec-2026-hi.md"
+ "velliyamkallu-tourism-circuit-dec-2026-hi.md",
+ "kerala-rejects-delimitation-bill-dec-2026-en.md",
+ "kerala-rejects-delimitation-bill-dec-2026-ml.md",
+ "kerala-rejects-delimitation-bill-dec-2026-hi.md",
+ "rbi-responsible-ai-finance-guidance-2026-en.md",
+ "rbi-responsible-ai-finance-guidance-2026-ml.md",
+ "rbi-responsible-ai-finance-guidance-2026-hi.md",
+ "air-india-first-a350-1000-arrives-dec-2026-en.md",
+ "air-india-first-a350-1000-arrives-dec-2026-ml.md",
+ "air-india-first-a350-1000-arrives-dec-2026-hi.md",
+ "india-five-gold-fazza-para-archery-dec-2026-en.md",
+ "india-five-gold-fazza-para-archery-dec-2026-ml.md",
+ "india-five-gold-fazza-para-archery-dec-2026-hi.md",
+ "new-coral-species-lakshadweep-dec-2026-en.md",
+ "new-coral-species-lakshadweep-dec-2026-ml.md",
+ "new-coral-species-lakshadweep-dec-2026-hi.md",
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -137,6 +152,11 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "kerala-rejects-delimitation-bill-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "rbi-responsible-ai-finance-guidance-2026":"photo-1555949963-ff9fe0c870eb",
+  "air-india-first-a350-1000-arrives-dec-2026":"photo-1436491865332-7a61a109cc05",
+  "india-five-gold-fazza-para-archery-dec-2026":"photo-1517649763962-0c623066013b",
+  "new-coral-species-lakshadweep-dec-2026":"photo-1546026423-cc4642628d2b",
   "india-high-seas-treaty-ratification-dec-2026":"photo-1500375592092-40eb2168fd21",
   "sindarov-world-chess-champion-dec-2026":"photo-1529699211952-145e2c5d5b0f",
   "velliyamkallu-tourism-circuit-dec-2026":"photo-1500370857504-5b0c7e5e7f4f",
