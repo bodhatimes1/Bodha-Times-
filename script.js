@@ -112,6 +112,15 @@ const articleFiles=[
  "new-coral-species-lakshadweep-dec-2026-en.md",
  "new-coral-species-lakshadweep-dec-2026-ml.md",
  "new-coral-species-lakshadweep-dec-2026-hi.md",
+ "imd-kaani-depression-dec-2026-en.md",
+ "imd-kaani-depression-dec-2026-ml.md",
+ "imd-kaani-depression-dec-2026-hi.md",
+ "cybercrime-fake-app-crackdown-dec-2026-en.md",
+ "cybercrime-fake-app-crackdown-dec-2026-ml.md",
+ "cybercrime-fake-app-crackdown-dec-2026-hi.md",
+ "sagarmala-2-0-cabinet-dec-2026-en.md",
+ "sagarmala-2-0-cabinet-dec-2026-ml.md",
+ "sagarmala-2-0-cabinet-dec-2026-hi.md",
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -163,6 +172,9 @@ function articleImage(article){
   "air-india-first-a350-1000-arrives-dec-2026":"photo-1436491865332-7a61a109cc05",
   "india-five-gold-fazza-para-archery-dec-2026":"photo-1517649763962-0c623066013b",
   "new-coral-species-lakshadweep-dec-2026":"photo-1546026423-cc4642628d2b",
+  "imd-kaani-depression-dec-2026":"photo-1500530855697-b586d89ba3ee",
+  "cybercrime-fake-app-crackdown-dec-2026":"photo-1555949963-ff9fe0c870eb",
+  "sagarmala-2-0-cabinet-dec-2026":"photo-1497435334941-8c899ee9e8e9",
   "india-high-seas-treaty-ratification-dec-2026":"photo-1500375592092-40eb2168fd21",
   "sindarov-world-chess-champion-dec-2026":"photo-1529699211952-145e2c5d5b0f",
   "velliyamkallu-tourism-circuit-dec-2026":"photo-1500370857504-5b0c7e5e7f4f",
