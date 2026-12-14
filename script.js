@@ -133,6 +133,9 @@ const articleFiles=[
  "india-parliament-attack-25th-anniversary-tributes-dec-2026-en.md",
  "india-parliament-attack-25th-anniversary-tributes-dec-2026-ml.md",
  "india-parliament-attack-25th-anniversary-tributes-dec-2026-hi.md",
+ "viral-claim-internet-shutdown-42-hours-dec-2026-en.md",
+ "viral-claim-internet-shutdown-42-hours-dec-2026-ml.md",
+ "viral-claim-internet-shutdown-42-hours-dec-2026-hi.md",
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -191,6 +194,7 @@ function articleImage(article){
   "india-youth-hockey-world-cup-double-dec-2026":"photo-1517649763962-0c623066013b",
   "imd-fog-warning-north-india-dec-2026":"photo-1485236715568-ddc5ee6ca227",
   "india-parliament-attack-25th-anniversary-tributes-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "viral-claim-internet-shutdown-42-hours-dec-2026":"photo-1451187580459-43490279c0fa",
   "india-high-seas-treaty-ratification-dec-2026":"photo-1500375592092-40eb2168fd21",
   "sindarov-world-chess-champion-dec-2026":"photo-1529699211952-145e2c5d5b0f",
   "velliyamkallu-tourism-circuit-dec-2026":"photo-1500370857504-5b0c7e5e7f4f",
