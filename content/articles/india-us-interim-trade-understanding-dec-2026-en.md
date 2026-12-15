@@ -1,18 +1,18 @@
 ---
-title: "India and US Sign Document on Interim Trade Agreement Talks"
+title: "India and US Sign Interim Trade Agreement; Domestic Steps Remain Before It Takes Effect"
 language: en
 category: World
 date: 2026-12-15
 author: "BodhaTimes Desk"
-excerpt: "New Delhi and Washington have signed a document recording progress in negotiations, but domestic steps remain before the interim arrangement takes effect."
+excerpt: "India and the United States have signed an interim trade agreement after negotiations, but both countries must complete domestic procedures before it enters into force."
 published: true
 ---
 
-India and the United States signed a document during the G20 meetings in Miami, recording progress on negotiations for an interim trade arrangement, according to reports published on December 15.
+India and the United States signed an interim trade agreement on the sidelines of the G20 summit in Miami after nearly two years of negotiations, the Associated Press reported on December 15.
 
-The announcement is being described differently by the two sides. US President Donald Trump referred to it as a trade deal, while India characterised it as a statement or document on negotiations for an interim agreement. The arrangement is not yet in force: both countries still need to complete their domestic procedures before formal implementation.
+The agreement is not yet in force. A joint statement said both countries would now begin their respective internal processes to prepare it for formal signature and entry into force. Few details, including the final tariff rates, were disclosed at the signing.
 
-The proposed framework is intended to ease tariff-related tensions, improve market access and strengthen economic cooperation. Details of the final terms and the sectors affected will become clearer as the governments publish the formal text.
+The agreement is intended to ease tariff-related tensions, improve market access and strengthen economic cooperation. Indian Commerce Minister Piyush Goyal said sensitive agricultural sectors and small businesses had been protected; the complete terms will become clearer as the governments publish further details.
 
 **Why it matters:** The outcome could influence exporters, manufacturers and businesses in both countries. Until the complete text is released and procedures are completed, claims about specific benefits or obligations should be treated cautiously.
 
