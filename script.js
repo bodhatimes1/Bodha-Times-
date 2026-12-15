@@ -148,6 +148,18 @@ const articleFiles=[
  "india-national-military-drone-technology-hub-iit-kanpur-dec-2026-en.md",
  "india-national-military-drone-technology-hub-iit-kanpur-dec-2026-ml.md",
  "india-national-military-drone-technology-hub-iit-kanpur-dec-2026-hi.md",
+ "india-us-interim-trade-understanding-dec-2026-en.md",
+ "india-us-interim-trade-understanding-dec-2026-ml.md",
+ "india-us-interim-trade-understanding-dec-2026-hi.md",
+ "india-november-unemployment-rate-47-dec-2026-en.md",
+ "india-november-unemployment-rate-47-dec-2026-ml.md",
+ "india-november-unemployment-rate-47-dec-2026-hi.md",
+ "kerala-above-normal-temperatures-imd-advisory-dec-2026-en.md",
+ "kerala-above-normal-temperatures-imd-advisory-dec-2026-ml.md",
+ "kerala-above-normal-temperatures-imd-advisory-dec-2026-hi.md",
+ "microsoft-cloud-outage-indigo-flights-dec-2026-en.md",
+ "microsoft-cloud-outage-indigo-flights-dec-2026-ml.md",
+ "microsoft-cloud-outage-indigo-flights-dec-2026-hi.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -194,6 +206,11 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "india-us-interim-trade-understanding-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "india-us-interim-trade-understanding-dec-2026":"photo-1529107386315-e1a2ed48a620",
+  "india-november-unemployment-rate-47-dec-2026":"photo-1521737711867-e3b97375f902",
+  "kerala-above-normal-temperatures-imd-advisory-dec-2026":"photo-1500530855697-b586d89ba3ee",
+  "microsoft-cloud-outage-indigo-flights-dec-2026":"photo-1486312338219-ce68d2c6f44d",
   "kerala-rejects-delimitation-bill-dec-2026":"photo-1529107386315-e1a2ed48a620",
   "rbi-responsible-ai-finance-guidance-2026":"photo-1555949963-ff9fe0c870eb",
   "air-india-first-a350-1000-arrives-dec-2026":"photo-1436491865332-7a61a109cc05",
