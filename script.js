@@ -160,6 +160,15 @@ const articleFiles=[
  "microsoft-cloud-outage-indigo-flights-dec-2026-en.md",
  "microsoft-cloud-outage-indigo-flights-dec-2026-ml.md",
  "microsoft-cloud-outage-indigo-flights-dec-2026-hi.md"
+ "sabarimala-aravana-sales-record-dec-16-2026-en.md",
+ "sabarimala-aravana-sales-record-dec-16-2026-ml.md",
+ "sabarimala-aravana-sales-record-dec-16-2026-hi.md",
+ "third-vande-bharat-jammu-srinagar-dec-16-2026-en.md",
+ "third-vande-bharat-jammu-srinagar-dec-16-2026-ml.md",
+ "third-vande-bharat-jammu-srinagar-dec-16-2026-hi.md",
+ "delhi-voter-roll-sir-deadline-extended-dec-16-2026-en.md",
+ "delhi-voter-roll-sir-deadline-extended-dec-16-2026-ml.md",
+ "delhi-voter-roll-sir-deadline-extended-dec-16-2026-hi.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -206,6 +215,10 @@ function articleImage(article){
  const match=article.body.match(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)[^)]*\)/i);
  if(match)return match[1];
  const storyImages={
+  "sabarimala-aravana-sales-record-dec-16-2026":"photo-1602216056096-3b40cc0c9944",
+  "third-vande-bharat-jammu-srinagar-dec-16-2026":"photo-1474487548417-781cb71495f3",
+  "delhi-voter-roll-sir-deadline-extended-dec-16-2026":"photo-1529107386315-e1a2ed48a620",
+
   "india-us-interim-trade-understanding-dec-2026":"photo-1529107386315-e1a2ed48a620",
   "india-us-interim-trade-understanding-dec-2026":"photo-1529107386315-e1a2ed48a620",
   "india-november-unemployment-rate-47-dec-2026":"photo-1521737711867-e3b97375f902",
