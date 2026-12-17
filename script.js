@@ -19,6 +19,15 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "india-eu-fta-signed-dec-17-2026-en.md",
+ "india-eu-fta-signed-dec-17-2026-ml.md",
+ "india-eu-fta-signed-dec-17-2026-hi.md",
+ "thiruvananthapuram-airport-expansion-clearance-dec-17-2026-en.md",
+ "thiruvananthapuram-airport-expansion-clearance-dec-17-2026-ml.md",
+ "thiruvananthapuram-airport-expansion-clearance-dec-17-2026-hi.md",
+ "kerala-hc-anali-series-release-dec-17-2026-en.md",
+ "kerala-hc-anali-series-release-dec-17-2026-ml.md",
+ "kerala-hc-anali-series-release-dec-17-2026-hi.md",
  "cyclone-kaani-imd-dec-2026-en.md",
  "cyclone-kaani-imd-dec-2026-hi.md",
  "cyclone-kaani-imd-dec-2026-ml.md",
