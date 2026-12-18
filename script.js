@@ -288,6 +288,16 @@ function articleImage(article){
   "nasa-roman-first-images-dec-2026":"photo-1462331940025-496dfbfc7564"
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
+ const exactStoryImages={
+  "kseb-236-ev-charging-stations-kerala-dec-18-2026":"https://photos.plugshare.com/photos/2048571.jpg",
+  "kerala-hc-blind-student-cs-exam-computer-dec-18-2026":"https://media.newindianexpress.com/newindianexpress/2025-05-08/7xbeh2i2/1st-blind-student.jpg?auto=format&fit=crop&w=900&q=80",
+  "isro-gaganyaan-two-stage-parachute-test-dec-18-2026":"https://c.ndtvimg.com/2025-11/epnbpi6s_drop_625x300_11_November_25.jpeg",
+  "iffk-2026-delegate-feedback-screening-issues-dec-18-2026":"https://media.assettype.com/thenewsminute/2025-12-23/hvf3q0kx/iffk2025theatre.jpg?auto=format%2Ccompress&fit=max&w=1200",
+  "india-eu-fta-signed-dec-17-2026":"https://inbusiness.kz/uploads/2026-1/2TXCgYzl.webp",
+  "thiruvananthapuram-airport-expansion-clearance-dec-17-2026":"https://media.assettype.com/dhanamonline-english%2F2025-08-27%2Fag6ldas0%2Ftvm-airport.jpg"
+ };
+ const exactKey=Object.keys(exactStoryImages).find(key=>article.file&&article.file.startsWith(key));
+ if(exactKey)return exactStoryImages[exactKey];
  const images={Technology:"photo-1518770660439-4636190af475",Kerala:"photo-1602216056096-3b40cc0c9944",India:"photo-1524492412937-b28074a5d7da",World:"photo-1521295121783-8a321d551ad2",Business:"photo-1460925895917-afdab827c52f",Explainers:"photo-1451187580459-43490279c0fa"};
  const id=(storyKey&&storyImages[storyKey])||images[article.category]||"photo-1495020689067-958852a7765e";
  return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=900&q=80";
