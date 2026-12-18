@@ -19,6 +19,18 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "kseb-236-ev-charging-stations-kerala-dec-18-2026-en.md",
+ "kseb-236-ev-charging-stations-kerala-dec-18-2026-ml.md",
+ "kseb-236-ev-charging-stations-kerala-dec-18-2026-hi.md",
+ "kerala-hc-blind-student-cs-exam-computer-dec-18-2026-en.md",
+ "kerala-hc-blind-student-cs-exam-computer-dec-18-2026-ml.md",
+ "kerala-hc-blind-student-cs-exam-computer-dec-18-2026-hi.md",
+ "isro-gaganyaan-two-stage-parachute-test-dec-18-2026-en.md",
+ "isro-gaganyaan-two-stage-parachute-test-dec-18-2026-ml.md",
+ "isro-gaganyaan-two-stage-parachute-test-dec-18-2026-hi.md",
+ "iffk-2026-delegate-feedback-screening-issues-dec-18-2026-en.md",
+ "iffk-2026-delegate-feedback-screening-issues-dec-18-2026-ml.md",
+ "iffk-2026-delegate-feedback-screening-issues-dec-18-2026-hi.md",
  "india-eu-fta-signed-dec-17-2026-en.md",
  "india-eu-fta-signed-dec-17-2026-ml.md",
  "india-eu-fta-signed-dec-17-2026-hi.md",
