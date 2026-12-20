@@ -19,6 +19,16 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "thiruvananthapuram-boating-safety-review-dec-20-2026-en.md",
+ "thiruvananthapuram-boating-safety-review-dec-20-2026-ml.md",
+ "thiruvananthapuram-boating-safety-review-dec-20-2026-hi.md",
+ "chinakuri-coal-mine-rescue-dec-20-2026-en.md",
+ "chinakuri-coal-mine-rescue-dec-20-2026-ml.md",
+ "chinakuri-coal-mine-rescue-dec-20-2026-hi.md",
+ "parliament-winter-session-all-party-meet-dec-20-2026-en.md",
+ "parliament-winter-session-all-party-meet-dec-20-2026-ml.md",
+ "parliament-winter-session-all-party-meet-dec-20-2026-hi.md",
+
  "kseb-236-ev-charging-stations-kerala-dec-18-2026-en.md",
  "kseb-236-ev-charging-stations-kerala-dec-18-2026-ml.md",
  "kseb-236-ev-charging-stations-kerala-dec-18-2026-hi.md",
@@ -289,6 +299,9 @@ function articleImage(article){
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
  const exactStoryImages={
+  "thiruvananthapuram-boating-safety-review-dec-20-2026":"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80",
+  "chinakuri-coal-mine-rescue-dec-20-2026":"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=80",
+  "parliament-winter-session-all-party-meet-dec-20-2026":"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
   "kseb-236-ev-charging-stations-kerala-dec-18-2026":"https://photos.plugshare.com/photos/2048571.jpg",
   "kerala-hc-blind-student-cs-exam-computer-dec-18-2026":"https://media.newindianexpress.com/newindianexpress/2025-05-08/7xbeh2i2/1st-blind-student.jpg?auto=format&fit=crop&w=900&q=80",
   "isro-gaganyaan-two-stage-parachute-test-dec-18-2026":"https://c.ndtvimg.com/2025-11/epnbpi6s_drop_625x300_11_November_25.jpeg",
