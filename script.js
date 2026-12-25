@@ -19,6 +19,16 @@ async function fetchArticleText(item){
  return decodeURIComponent(escape(atob(data.content.replace(/\s/g,""))));
 }
 const articleFiles=[
+ "sabarimala-virtual-queue-only-dec-25-2026-en.md",
+ "sabarimala-virtual-queue-only-dec-25-2026-ml.md",
+ "sabarimala-virtual-queue-only-dec-25-2026-hi.md",
+ "parent-care-leave-bill-45-days-rajya-sabha-dec-25-2026-en.md",
+ "parent-care-leave-bill-45-days-rajya-sabha-dec-25-2026-ml.md",
+ "parent-care-leave-bill-45-days-rajya-sabha-dec-25-2026-hi.md",
+ "delhi-christmas-fog-trains-delayed-dec-25-2026-en.md",
+ "delhi-christmas-fog-trains-delayed-dec-25-2026-ml.md",
+ "delhi-christmas-fog-trains-delayed-dec-25-2026-hi.md",
+
  "thiruvananthapuram-boating-safety-review-dec-20-2026-en.md",
  "thiruvananthapuram-boating-safety-review-dec-20-2026-ml.md",
  "thiruvananthapuram-boating-safety-review-dec-20-2026-hi.md",
@@ -308,6 +318,9 @@ function articleImage(article){
   "iffk-2026-delegate-feedback-screening-issues-dec-18-2026":"https://media.assettype.com/thenewsminute/2025-12-23/hvf3q0kx/iffk2025theatre.jpg?auto=format%2Ccompress&fit=max&w=1200",
   "india-eu-fta-signed-dec-17-2026":"https://inbusiness.kz/uploads/2026-1/2TXCgYzl.webp",
   "thiruvananthapuram-airport-expansion-clearance-dec-17-2026":"https://media.assettype.com/dhanamonline-english%2F2025-08-27%2Fag6ldas0%2Ftvm-airport.jpg"
+  "sabarimala-virtual-queue-only-dec-25-2026":"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80",
+  "parent-care-leave-bill-45-days-rajya-sabha-dec-25-2026":"https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=900&q=80",
+  "delhi-christmas-fog-trains-delayed-dec-25-2026":"https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=900&q=80",
  };
  const exactKey=Object.keys(exactStoryImages).find(key=>article.file&&article.file.startsWith(key));
  if(exactKey)return exactStoryImages[exactKey];
