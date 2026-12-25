@@ -317,7 +317,7 @@ function articleImage(article){
   "isro-gaganyaan-two-stage-parachute-test-dec-18-2026":"https://c.ndtvimg.com/2025-11/epnbpi6s_drop_625x300_11_November_25.jpeg",
   "iffk-2026-delegate-feedback-screening-issues-dec-18-2026":"https://media.assettype.com/thenewsminute/2025-12-23/hvf3q0kx/iffk2025theatre.jpg?auto=format%2Ccompress&fit=max&w=1200",
   "india-eu-fta-signed-dec-17-2026":"https://inbusiness.kz/uploads/2026-1/2TXCgYzl.webp",
-  "thiruvananthapuram-airport-expansion-clearance-dec-17-2026":"https://media.assettype.com/dhanamonline-english%2F2025-08-27%2Fag6ldas0%2Ftvm-airport.jpg"
+  "thiruvananthapuram-airport-expansion-clearance-dec-17-2026":"https://media.assettype.com/dhanamonline-english%2F2025-08-27%2Fag6ldas0%2Ftvm-airport.jpg",
   "sabarimala-virtual-queue-only-dec-25-2026":"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=80",
   "parent-care-leave-bill-45-days-rajya-sabha-dec-25-2026":"https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=900&q=80",
   "delhi-christmas-fog-trains-delayed-dec-25-2026":"https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?auto=format&fit=crop&w=900&q=80",
