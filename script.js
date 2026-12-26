@@ -210,6 +210,22 @@ const articleFiles=[
  "delhi-voter-roll-sir-deadline-extended-dec-16-2026-en.md",
  "delhi-voter-roll-sir-deadline-extended-dec-16-2026-ml.md",
  "delhi-voter-roll-sir-deadline-extended-dec-16-2026-hi.md"
+,
+ "bhavani-river-attappadi-safety-dec-26-2026-en.md",
+ "bhavani-river-attappadi-safety-dec-26-2026-ml.md",
+ "bhavani-river-attappadi-safety-dec-26-2026-hi.md",
+ "wayanad-tunnel-project-review-dec-26-2026-en.md",
+ "wayanad-tunnel-project-review-dec-26-2026-ml.md",
+ "wayanad-tunnel-project-review-dec-26-2026-hi.md",
+ "srinagar-airport-flight-suspension-dec-26-2026-en.md",
+ "srinagar-airport-flight-suspension-dec-26-2026-ml.md",
+ "srinagar-airport-flight-suspension-dec-26-2026-hi.md",
+ "stubble-machinery-audit-india-dec-26-2026-en.md",
+ "stubble-machinery-audit-india-dec-26-2026-ml.md",
+ "stubble-machinery-audit-india-dec-26-2026-hi.md",
+ "russia-ukraine-christmas-truce-expires-dec-26-2026-en.md",
+ "russia-ukraine-christmas-truce-expires-dec-26-2026-ml.md",
+ "russia-ukraine-christmas-truce-expires-dec-26-2026-hi.md"
 ];
 async function loadArticles(){
  const grid=document.getElementById("articles");
@@ -309,6 +325,11 @@ function articleImage(article){
  };
  const storyKey=Object.keys(storyImages).find(key=>article.file&&article.file.startsWith(key));
  const exactStoryImages={
+  "bhavani-river-attappadi-safety-dec-26-2026":"https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=80",
+  "wayanad-tunnel-project-review-dec-26-2026":"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+  "srinagar-airport-flight-suspension-dec-26-2026":"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+  "stubble-machinery-audit-india-dec-26-2026":"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80",
+  "russia-ukraine-christmas-truce-expires-dec-26-2026":"https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=900&q=80",
   "thiruvananthapuram-boating-safety-review-dec-20-2026":"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80",
   "chinakuri-coal-mine-rescue-dec-20-2026":"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=80",
   "parliament-winter-session-all-party-meet-dec-20-2026":"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
